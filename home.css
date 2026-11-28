@@ -19,7 +19,7 @@
 body, h1, h2, h3, h4, p { margin: 0; }
 body { line-height: 1.55; }
 a { color: inherit; }
-a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 [id] { scroll-margin-block-start: 1rem; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -63,6 +63,7 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
     text-decoration: none;
 }
 .navigation a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.menu-toggle { display: none; }
 .wordmark { font-weight: 700; letter-spacing: -.035em; white-space: nowrap; }
 .wordmark span { margin-inline-start: .1em; }
 .nav-links { display: flex; justify-content: flex-end; gap: clamp(1rem, 3vw, 2.5rem); }
@@ -168,7 +169,6 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
 .section-label { font-size: .875rem; font-weight: 600; margin-bottom: 1.2rem; }
 .work-copy .section-title { max-width: 12ch; }
 .work-copy > p:not(.section-label) { margin-top: 1.2rem; font-size: 1.0625rem; }
-.work-copy > p:last-child { color: var(--ink); }
 .work-image {
     display: block;
     width: 100%;
@@ -204,6 +204,43 @@ a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
         gap: 0 clamp(.85rem, 4.5vw, 2rem);
     }
     .language { grid-column: 3; grid-row: 1; }
+    .navigation[data-menu-ready] {
+        position: relative;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+    .navigation[data-menu-ready] .language { grid-column: 2; }
+    .navigation[data-menu-ready] .wordmark { justify-self: start; }
+    .navigation[data-menu-ready] .menu-toggle {
+        display: grid;
+        grid-column: 3;
+        grid-row: 1;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid #555;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+    }
+    .menu-toggle svg { width: 1.25rem; height: 1.25rem; }
+    .navigation[data-menu-ready] .nav-links {
+        display: none;
+        position: absolute;
+        grid-area: auto;
+        z-index: 2;
+        top: 100%;
+        inset-inline-end: 0;
+        width: min(100%, 17rem);
+        padding: .5rem 1rem;
+        border: 1px solid #555;
+        background: var(--night);
+    }
+    .navigation[data-menu-ready] .menu-toggle[aria-expanded="true"] + .nav-links {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .navigation[data-menu-ready] .nav-links a + a { border-top: 1px solid #333; }
     .hero {
         align-items: end;
         min-height: clamp(26rem, 69svh, 36rem);

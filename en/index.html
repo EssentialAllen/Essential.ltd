@@ -10,14 +10,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="../home.css">
+    <link rel="stylesheet" href="../home.css?v=mobile-menu">
+    <script src="../home-nav.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header" id="top">
         <nav class="frame navigation" aria-label="Main navigation">
             <a class="wordmark" href="#top">ESSENTIAL <span aria-hidden="true">|</span> <span lang="zh">本质</span></a>
-            <div class="nav-links">
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-links" aria-expanded="false">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M3 6h18M3 12h18M3 18h18"/>
+                </svg>
+            </button>
+            <div class="nav-links" id="site-links">
                 <a href="#what-we-offer">What we offer</a>
                 <a href="#how-we-work">How we work</a>
                 <a href="#contact">Contact</a>
@@ -37,11 +43,11 @@
             <h2 class="section-title" id="offering-title">What we offer</h2>
             <div class="offer-list">
                 <article class="offer">
-                    <h3>Brand and product</h3>
+                    <h3>Brand and Product</h3>
                     <p>Get clear on what you sell, who it’s for, and why they’d buy it. Build the materials to make that clear to buyers.</p>
                 </article>
                 <article class="offer">
-                    <h3>Team and sales</h3>
+                    <h3>Team and Sales</h3>
                     <p>We build sales channels and help you build a team that can sell.</p>
                 </article>
                 <article class="offer">
@@ -67,7 +73,6 @@
                     <p class="section-label">How we work</p>
                     <h2 class="section-title" id="work-title">We do the work with you.</h2>
                     <p>We join your team or help you build one. We sell your product ourselves, test different channels, and keep refining the approach until we find what works.</p>
-                    <p>Stick to the essentials. Build what you need, then put it to work.</p>
                 </div>
                 <img class="work-image" src="../assets/concrete_architecture_minimal.webp" alt="" loading="lazy" width="640" height="640">
             </div>
@@ -77,7 +82,7 @@
     <footer class="contact" id="contact">
         <div class="frame">
             <h2 class="section-title">Talk to us.</h2>
-            <a class="email" href="mailto:hello@essential.com">hello@essential.com</a>
+            <a class="email" href="mailto:hello@essential.ltd">hello@essential.ltd</a>
             <p class="footer-name">Essential Advisory</p>
         </div>
     </footer>
