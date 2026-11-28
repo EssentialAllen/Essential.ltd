@@ -208,17 +208,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
         position: relative;
         grid-template-columns: minmax(0, 1fr) auto auto;
     }
-    .navigation[data-menu-ready] .language { grid-column: 2; }
     .navigation[data-menu-ready] .wordmark { justify-self: start; }
     .navigation[data-menu-ready] .menu-toggle {
         display: grid;
-        grid-column: 3;
+        grid-column: 2;
         grid-row: 1;
         place-items: center;
         width: 2.75rem;
         height: 2.75rem;
         padding: 0;
-        border: 1px solid #555;
+        border: 0;
         background: transparent;
         color: inherit;
         cursor: pointer;
@@ -233,14 +232,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
         inset-inline-end: 0;
         width: min(100%, 17rem);
         padding: .5rem 1rem;
-        border: 1px solid #555;
         background: var(--night);
     }
     .navigation[data-menu-ready] .menu-toggle[aria-expanded="true"] + .nav-links {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
     }
-    .navigation[data-menu-ready] .nav-links a + a { border-top: 1px solid #333; }
     .hero {
         align-items: end;
         min-height: clamp(26rem, 69svh, 36rem);
